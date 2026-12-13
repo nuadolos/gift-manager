@@ -8,6 +8,15 @@ export interface Gift {
   urls: string[]
   status: Status
   selected: boolean
+  photoId?: string
+}
+
+export type GiftFields = Pick<Gift, 'name' | 'price' | 'urls' | 'status'>
+
+// getRandomValues also works when a phone opens the local preview over Wi-Fi.
+export function newId(): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(16))
+  return Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('')
 }
 
 export interface Person {

@@ -4,6 +4,8 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/prepare-ocr.mjs",
+    "prebuild": "node scripts/prepare-ocr.mjs",
     "dev": "vite",
     "build": "vue-tsc --noEmit && vite build",
     "preview": "vite preview",
@@ -11,9 +13,12 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "vue": "^3.5.0",
+    "@fontsource-variable/inter": "^5.2.0",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "@tesseract.js-data/rus": "^1.0.0",
     "lucide-vue-next": "0.468.0",
-    "@fontsource-variable/inter": "^5.2.0"
+    "tesseract.js": "^7.0.0",
+    "vue": "^3.5.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.55.0",

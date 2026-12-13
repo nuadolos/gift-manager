@@ -5,6 +5,7 @@ const isMoney = (value: unknown) => typeof value === 'number' && Number.isSafeIn
 const isObject = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null
 function isGift(value: unknown): value is Gift {
   return isObject(value) && typeof value.id === 'string' && typeof value.name === 'string' &&
+    (value.photoId === undefined || typeof value.photoId === 'string') &&
     isMoney(value.price) && typeof value.selected === 'boolean' &&
     statuses.some(status => status === value.status) && Array.isArray(value.urls) &&
     value.urls.every(url => typeof url === 'string' && webLink(url))

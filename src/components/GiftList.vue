@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Check, ExternalLink, Pencil, Plus, Lightbulb } from 'lucide-vue-next'
 import { money, statuses, type Gift, type Status } from '../model'
+import GiftPhoto from './GiftPhoto.vue'
 defineProps<{ gifts: Gift[] }>()
 const emit = defineEmits<{ add: [], edit: [gift: Gift], toggle: [gift: Gift], status: [gift: Gift, status: Status] }>()
 const hostname = (url: string) => new URL(url).hostname
@@ -13,6 +14,7 @@ const hostname = (url: string) => new URL(url).hostname
       <li v-for="gift in gifts" :key="gift.id" class="gift-row">
         <label class="tick"><input type="checkbox" :aria-label="'В чек: ' + gift.name" :checked="gift.selected" @change="emit('toggle', gift)"><span><Check /></span></label>
         <div class="gift-content"><strong>{{ gift.name }}</strong>
+          <GiftPhoto v-if="gift.photoId" :photo-id="gift.photoId" :alt="'Фото: ' + gift.name" />
 <div class="links"><a v-for="(url, index) in gift.urls" :key="url" :href="url" :title="url" target="_blank" rel="noopener noreferrer">{{ gift.urls.length > 1 ? (index + 1) + '. ' : '' }}{{ hostname(url) }} <ExternalLink /></a></div>
           <select class="status" :data-status="gift.status" :aria-label="'Статус: ' + gift.name" :value="gift.status" @change="emit('status', gift, ($event.target as HTMLSelectElement).value as Status)"><option v-for="s in statuses" :key="s">{{ s }}</option></select>
         </div>
