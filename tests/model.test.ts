@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { parseMoney, receiptTotal } from '../src/model'
+import { parseMoney, receiptTotal, webLink } from '../src/model'
+
+it('принимает только полные адреса сайтов', () => {
+  expect(webLink('https://example.com/present')).toBe(true)
+  for (const url of ['https:example.com', 'https:/example.com', 'https:///example.com', '/present', 'https://']) {
+    expect(webLink(url)).toBe(false)
+  }
+})
 
 describe('цены в копейках', () => {
   it.each([['0', 0], ['1,05', 105], ['1.5', 150], [' 5 000 ', 500000], ['-1', null], ['1.234', null], ['', null], ['1e4', null]])('%s → %s', (input, result) => {

@@ -14,6 +14,7 @@ type Editor = { kind: 'person' | 'gift', personId?: string, giftId?: string, del
 const people = ref<Person[]>([])
 const activeId = ref('')
 const mobileDetail = ref(false)
+const receiptHeight = ref(92)
 const editor = ref<Editor>()
 const notice = ref('')
 let unsaved = false
@@ -146,14 +147,14 @@ function remove() {
         <button class="primary" @click="editor = { kind: 'person' }"><Plus />Добавить человека</button>
       </section>
 
-      <div v-if="active" class="detail">
+      <div v-if="active" class="detail" :style="{ '--receipt-height': receiptHeight + 'px' }">
         <button class="back" @click="mobileDetail = false"><ArrowLeft />Все люди</button>
         <header class="person-cover">
           <div class="cover-content"><h2>{{ active.name }}</h2><span class="budget"><Wallet />Бюджет <b>{{ money(active.budget) }}</b></span></div>
           <button class="icon" aria-label="Изменить человека" @click="editor = { kind: 'person', personId: active.id }"><Pencil /></button>
         </header>
         <GiftList :gifts="active.gifts" @add="editGift()" @edit="editGift" @toggle="g => updateGift(g.id, { selected: !g.selected })" @status="(g, s) => updateGift(g.id, { status: s })" />
-        <Receipt :key="active.id" :person="active" />
+        <Receipt :key="active.id" :person="active" @resize="receiptHeight = $event" />
       </div>
     </div>
   </main>

@@ -31,6 +31,7 @@ export function receiptTotal(gifts: ReadonlyArray<Pick<Gift, 'price' | 'selected
   return gifts.reduce((sum, gift) => sum + (gift.selected ? gift.price : 0), 0)
 }
 export function webLink(value: string): boolean {
-  try { return ['http:', 'https:'].includes(new URL(value).protocol) }
+if (!/^https?:\/\/[^/\\\s?#]/i.test(value)) return false
+  try { return Boolean(new URL(value).hostname) }
   catch { return false }
 }

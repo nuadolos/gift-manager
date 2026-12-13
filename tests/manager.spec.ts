@@ -42,7 +42,17 @@ test('идеи, чек и отдельные бюджеты', async ({ page, bro
   await people(page)
   await page.getByRole('button', { name: 'Открыть Аня' }).click()
   await expect(check).toBeChecked()
-  await expect(status).toHaveValue('Заказано')
+await expect(status).toHaveValue('Заказано')
+  await status.selectOption('Куплено')
+  await page.getByRole('button', { name: 'Изменить идею Книга' }).click()
+  await page.getByLabel('Цена, ₽').fill('100')
+  await page.getByRole('button', { name: 'Сохранить', exact: true }).click()
+  await expect(page.getByText(/Сверх бюджета на/)).toHaveCount(0)
+  await page.getByRole('button', { name: 'Изменить человека' }).click()
+  await page.getByLabel('Бюджет, ₽').fill('50')
+  await page.getByRole('button', { name: 'Сохранить', exact: true }).click()
+  await expect(page.getByText(/Сверх бюджета на 50/)).toBeVisible()
+  await expect(check).toBeChecked()
   await check.uncheck()
   await expect(page.getByTestId('receipt-total')).toHaveText(/0\s*₽/)
   await expect(page.getByText(/Сверх бюджета на/)).toHaveCount(0)
@@ -72,6 +82,24 @@ test('идеи, чек и отдельные бюджеты', async ({ page, bro
     await other.goto(page.url())
     await expect(other.getByRole('button', { name: 'Открыть Аня' })).toHaveCount(0)
   } finally { await fresh.close() }
+})
+
+test('последняя идея доступна при развёрнутом чеке', async ({ page }) => {
+  await page.addInitScript(() => {
+    const gifts = Array.from({ length: 18 }, (_, i) => ({
+      id: String(i), name: 'Идея ' + i, price: 2500, urls: [], status: 'Куплено', selected: true,
+    }))
+    localStorage.setItem('gift-manager.people.v1', JSON.stringify([{ id: 'a', name: 'Аня', budget: 100000, gifts }]))
+  })
+  await page.goto('./')
+  await page.getByRole('button', { name: 'Открыть Аня' }).click()
+  await page.getByRole('button', { name: /Чек подарков/ }).click()
+  const button = page.getByRole('button', { name: 'Изменить идею Идея 17', exact: true })
+  await expect.poll(() => button.evaluate(el => {
+    window.scrollTo(0, document.documentElement.scrollHeight)
+    const box = el.getBoundingClientRect()
+    return el.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2))
+  })).toBe(true)
 })
 
 test('ошибка сохранения сохраняет введённые данные на экране', async ({ page }) => {

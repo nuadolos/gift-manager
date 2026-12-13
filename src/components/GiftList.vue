@@ -13,7 +13,7 @@ const hostname = (url: string) => new URL(url).hostname
       <li v-for="gift in gifts" :key="gift.id" class="gift-row">
         <label class="tick"><input type="checkbox" :aria-label="'В чек: ' + gift.name" :checked="gift.selected" @change="emit('toggle', gift)"><span><Check /></span></label>
         <div class="gift-content"><strong>{{ gift.name }}</strong>
-          <div class="links"><a v-for="url in gift.urls" :key="url" :href="url" target="_blank" rel="noopener noreferrer">{{ hostname(url) }} <ExternalLink /></a></div>
+<div class="links"><a v-for="(url, index) in gift.urls" :key="url" :href="url" :title="url" target="_blank" rel="noopener noreferrer">{{ gift.urls.length > 1 ? (index + 1) + '. ' : '' }}{{ hostname(url) }} <ExternalLink /></a></div>
           <select class="status" :data-status="gift.status" :aria-label="'Статус: ' + gift.name" :value="gift.status" @change="emit('status', gift, ($event.target as HTMLSelectElement).value as Status)"><option v-for="s in statuses" :key="s">{{ s }}</option></select>
         </div>
         <div class="gift-end"><b>{{ money(gift.price) }}</b><button class="icon" :aria-label="'Изменить идею ' + gift.name" @click="emit('edit', gift)"><Pencil /></button></div>
