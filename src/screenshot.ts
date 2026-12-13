@@ -24,8 +24,8 @@ export function cropImage(image: HTMLImageElement, rect: Region, scale: number) 
   return canvas
 }
 
-export function makeThumbnail(image: HTMLImageElement, rect: Region): Promise<Blob> {
-  const canvas = cropImage(image, rect, Math.min(1, 480 / Math.max(rect.width, rect.height)))
+export function makeGiftPhoto(image: HTMLImageElement, rect: Region): Promise<Blob> {
+  const canvas = cropImage(image, rect, Math.min(1, 1600 / Math.max(rect.width, rect.height)))
   return new Promise((resolve, reject) => canvas.toBlob(blob =>
     blob ? resolve(blob) : reject(new Error('Не удалось вырезать фото')), 'image/jpeg', 0.84))
 }

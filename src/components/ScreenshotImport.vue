@@ -2,7 +2,7 @@
 import { computed, onBeforeUnmount, ref, shallowRef } from 'vue'
 import { Crop, ScanText, Tag } from 'lucide-vue-next'
 import type { Worker } from 'tesseract.js'
-import { makeThumbnail, recognizedPrice, textCrop, type ImportFields, type Region } from '../screenshot'
+import { makeGiftPhoto, recognizedPrice, textCrop, type ImportFields, type Region } from '../screenshot'
 import { parseMoney } from '../model'
 import GiftPhoto from './GiftPhoto.vue'
 
@@ -98,7 +98,7 @@ async function extract(field: 'name' | 'price' | 'photo') {
   error.value = ''
   try {
     if (field === 'photo') {
-      photo.value = await makeThumbnail(image.value, region.value)
+      photo.value = await makeGiftPhoto(image.value, region.value)
       status.value = 'Фото выбрано.'
     } else {
       const area = textCrop(image.value, region.value)
